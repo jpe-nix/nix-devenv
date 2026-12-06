@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.1](https://github.com/jpe-nix/nix-devenv/compare/v0.30.0...v0.30.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **flake:** take homelab-contracts on its major tag ([#339](https://github.com/jpe-nix/nix-devenv/issues/339)) ([1f91981](https://github.com/jpe-nix/nix-devenv/commit/1f919813ac13a28f92528708a6a1c302aafd244d))
+
 ## [0.30.0](https://github.com/dryvist/nix-devenv/compare/v0.29.0...v0.30.0) (2026-11-13)
 
 

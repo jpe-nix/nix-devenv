@@ -10,7 +10,7 @@
     nixpkgs-unstable.follows = "channels/nixpkgs-unstable";
 
     homelab-contracts = {
-      url = "github:dryvist/homelab-contracts?ref=v5";
+      url = "github:jpe-ansible/homelab-contracts?ref=v5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -28,14 +28,13 @@
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Sources the org-wide zizmor.yml policy. JacobPEvans/.github#5 merged,
-    # so this tracks the default branch.
+    # Sources the org-wide zizmor.yml policy.
     dryvist-github = {
       url = "github:JacobPEvans/.github?ref=v1";
       flake = false;
     };
     tofu-github = {
-      url = "github:dryvist/tofu-github?ref=v1.29.0";
+      url = "github:JacobPEvans/tofu-github?ref=v1";
       flake = false;
     };
   };
@@ -65,7 +64,7 @@
       # The nixpkgs channel is pinned once in channels/flake.nix; this flake
       # and every shell follow it via channels.url + nixpkgs.follows.
       # For isolated locks, use ?dir= pattern instead:
-      #   nix develop github:dryvist/nix-devenv?dir=shells/tofu
+      #   nix develop github:dryvist/nix-devenv?dir=shells/tofu&ref=v0
       devShells = import ./lib/dev-shells.nix {
         inherit inputs systems devenvRoot;
       };
@@ -82,9 +81,9 @@
 
       # === Scaffolding templates ===
       #
-      # nix flake init -t github:dryvist/nix-devenv#mkshell
-      # nix flake init -t github:dryvist/nix-devenv#devenv
-      # nix flake init -t github:dryvist/nix-devenv#with-hooks
+      # nix flake init -t github:dryvist/nix-devenv?ref=v0#mkshell
+      # nix flake init -t github:dryvist/nix-devenv?ref=v0#devenv
+      # nix flake init -t github:dryvist/nix-devenv?ref=v0#with-hooks
       templates = {
         devenv = {
           path = ./templates/devenv;

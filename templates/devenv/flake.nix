@@ -1,7 +1,7 @@
 # devenv template — module-based dev environment with services support
 #
 # Usage:
-#   nix flake init -t github:dryvist/nix-devenv#devenv
+#   nix flake init -t github:dryvist/nix-devenv?ref=v0#devenv
 #   nix develop --impure
 {
   description = "Development environment (devenv)";
