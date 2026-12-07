@@ -28,6 +28,29 @@ in
   deadnix.enable = true;
   statix.enable = true;
 
+  # Release names belong only in jpe-nix-inputs-pins. The pins flake does not
+  # import this shared hook set, so it remains the sole release declaration.
+  nix-release-literal = {
+    enable = true;
+    name = "nix-release-literal";
+    entry = "(nixpkgs|nixos|release|nix-darwin)-[0-9]{2}\\.[0-9]{2}";
+    files = "\\.nix$";
+    language = "pygrep";
+  };
+
+  # Enterprise flake refs must track their floating major tag. This matches
+  # GitHub shorthand and git+https/git+ssh URLs, rejecting absent or invalid
+  # refs, path refs, and any rev pin (even alongside a valid major ref).
+  enterprise-flake-ref = {
+    enable = true;
+    name = "enterprise-flake-major-ref";
+    entry = pkgs.lib.removeSuffix "\n" ''
+      (?:github:|git\+(?:https?|ssh)://(?:git@)?github\.com/)(?:JacobPEvans-ai|JacobPEvans|jpe-ai-agents|jpe-ansible|jpe-cribl|jpe-nix|jpe-private|jpe-splunk|dryvist)/[A-Za-z0-9._-]+(?:(?=[^"'\s]*[?&]rev=)[^"'\s]*|(?![^"'\s]*[?&]ref=v[0-9]+(?:[&#"'\s]|$))[^"'\s]*)
+    '';
+    files = "\\.nix$";
+    language = "pygrep";
+  };
+
   # Generic file hygiene
   check-yaml.enable = true;
   check-toml.enable = true;

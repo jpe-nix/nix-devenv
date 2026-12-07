@@ -22,5 +22,8 @@ forAllSystems (
       inherit pkgs;
       hook = hooks.private-identifiers;
     };
+    flake-policy-hooks = import ../tests/flake-policy-hooks.nix {
+      inherit pkgs hooks;
+    };
   }
 )
