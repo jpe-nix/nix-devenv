@@ -11,7 +11,11 @@
 
   # Channel branch = the intended major-version pin. Renovate owns lockfile
   # updates through the shared Nix preset; do not edit flake.lock by hand.
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
+  inputs = {
+    pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v0";
+    nixpkgs.follows = "pins/nixpkgs";
+    nixpkgs-unstable.follows = "pins/nixpkgs-unstable";
+  };
 
   # Escape hatch for tools whose usable version outruns the stable channel.
   # A stable branch cannot cross a release boundary, so when a tool on it is
@@ -23,8 +27,6 @@
   # able to point at the thing that broke without it. Today: opentofu in
   # shells/tofu, because Terrakube workspaces require ~> 1.12.0 and the stable
   # channel carries 1.11.8, which fails every local state command.
-  inputs.nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-
   # No outputs are needed: followers reference the `nixpkgs` INPUT via `follows`,
   # not an output. This flake exists purely to own the channel pin + its lock.
   outputs = _: { };
