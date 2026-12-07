@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.0](https://github.com/jpe-nix/nix-devenv/compare/v0.30.1...v0.31.0) (2026-12-07)
+
+
+### Miscellaneous
+
+* release the pins follow as 0.31.0 ([#343](https://github.com/jpe-nix/nix-devenv/issues/343)) ([439e01f](https://github.com/jpe-nix/nix-devenv/commit/439e01f6c165ab9ad60b297520312cdc2c44fcda))
+
 ## [0.30.1](https://github.com/jpe-nix/nix-devenv/compare/v0.30.0...v0.30.1) (2026-12-06)
 
 
