@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.1](https://github.com/jpe-nix/nix-devenv/compare/v0.31.0...v0.31.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **ansible-apps:** add pynautobot for the networktocode.nautobot modules ([#346](https://github.com/jpe-nix/nix-devenv/issues/346)) ([c689685](https://github.com/jpe-nix/nix-devenv/commit/c6896854be0ed3b93ce4e28603ce301bfd371918))
+
 ## [0.31.0](https://github.com/jpe-nix/nix-devenv/compare/v0.30.1...v0.31.0) (2026-12-07)
 
 
