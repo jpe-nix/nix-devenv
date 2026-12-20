@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.2](https://github.com/jpe-nix/nix-devenv/compare/v0.31.1...v0.31.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **tofu:** map Terrakube token to OpenTofu ([#349](https://github.com/jpe-nix/nix-devenv/issues/349)) ([677e161](https://github.com/jpe-nix/nix-devenv/commit/677e1612bab63a92c02becaabc8f870cb39bc33f))
+
 ## [0.31.1](https://github.com/jpe-nix/nix-devenv/compare/v0.31.0...v0.31.1) (2026-12-20)
 
 

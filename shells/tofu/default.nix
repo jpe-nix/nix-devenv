@@ -99,6 +99,12 @@ pkgs.mkShell {
         echo "tofu shell: continuing without Terrakube backend coordinates." >&2
       fi
     fi
+    # OpenTofu reads a host's API token from TF_TOKEN_<host>: "." becomes "_" and "-" becomes "__".
+    if [ -n "''${TERRAKUBE_TOKEN:-}" ] && [ -n "''${TF_CLOUD_HOSTNAME:-}" ]; then
+      _tf_token_var="TF_TOKEN_$(printf '%s' "$TF_CLOUD_HOSTNAME" | sed 's/-/__/g; s/\./_/g')"
+      export "$_tf_token_var=$TERRAKUBE_TOKEN"
+      unset _tf_token_var
+    fi
     if [ -z "''${DIRENV_IN_ENVRC:-}" ]; then
       echo "═══════════════════════════════════════════════════════════════"
       echo "OpenTofu Infrastructure as Code Environment"
