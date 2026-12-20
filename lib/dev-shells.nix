@@ -73,6 +73,23 @@ forAllSystems (
         ps.httplib2
         ps.hvac # community.hashi_vault
         ps.netutils # networktocode.nautobot gql_inventory plugin
+        # networktocode.nautobot modules, such as admin_permission; not packaged in nixpkgs
+        (ps.buildPythonPackage rec {
+          pname = "pynautobot";
+          version = "3.3.0";
+          pyproject = true;
+          src = ps.fetchPypi {
+            inherit pname version;
+            hash = "sha256-dc84c5BsDVOBrMHU6fuZ0v8p9ThBUJgAP9xorDz6R94=";
+          };
+          build-system = [ ps.poetry-core ];
+          dependencies = [
+            ps.packaging
+            ps.requests
+            ps.urllib3
+          ];
+          pythonImportsCheck = [ "pynautobot" ];
+        })
         (ps.proxmoxer.overridePythonAttrs (_: {
           # The pinned nixpkgs revision labels pre-2.3 source as 2.3.0.
           src = pkgs.fetchFromGitHub {
