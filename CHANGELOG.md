@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.3](https://github.com/jpe-nix/nix-devenv/compare/v0.31.2...v0.31.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* drop a retired account name from the first-party owner list ([#353](https://github.com/jpe-nix/nix-devenv/issues/353)) ([abefbe5](https://github.com/jpe-nix/nix-devenv/commit/abefbe539e0abf07368798ac3fe5d77fe2924fde))
+
 ## [0.31.2](https://github.com/jpe-nix/nix-devenv/compare/v0.31.1...v0.31.2) (2026-12-20)
 
 
