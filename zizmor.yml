@@ -49,11 +49,10 @@ rules:
         astral-sh/*: ref-pin
         DeterminateSystems/*: ref-pin
         dryvist/*: ref-pin
-        # JacobPEvans / JacobPEvans-personal are the same first-party family as
+        # JacobPEvans is the same first-party family as
         # dryvist/* (the org is mid-migration); their reusable workflows are
         # referenced via `@main` like dryvist/*.
         JacobPEvans/*: ref-pin
-        JacobPEvans-personal/*: ref-pin
         # google/* (osv-scanner-action) — same trusted-publisher family as googleapis/*.
         google/*: ref-pin
         googleapis/*: ref-pin
