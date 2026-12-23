@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.4](https://github.com/jpe-nix/nix-devenv/compare/v0.31.3...v0.31.4) (2026-12-23)
+
+
+### Bug Fixes
+
+* **dev-hygiene:** exclude generated CHANGELOG.md from treefmt ([#357](https://github.com/jpe-nix/nix-devenv/issues/357)) ([d4fb690](https://github.com/jpe-nix/nix-devenv/commit/d4fb690abff8e1f6d677f91126ebc61918903def))
+
 ## [0.31.3](https://github.com/jpe-nix/nix-devenv/compare/v0.31.2...v0.31.3) (2026-12-22)
 
 
