@@ -54,17 +54,19 @@
           shfmt.enable = true;
           taplo.enable = true;
         };
-        # release-please generates CHANGELOG.md with `*` list marks, which
-        # prettier would rewrite to `-`; exclude it from every formatter.
-        settings.global.excludes = [ "CHANGELOG.md" ];
-        settings.formatter.prettier.options = [
-          "--print-width"
-          "100"
-        ];
-        settings.formatter.shfmt.options = [
-          "--indent"
-          "2"
-        ];
+        settings = {
+          # release-please generates CHANGELOG.md with `*` list marks, which
+          # prettier would rewrite to `-`; exclude it from every formatter.
+          excludes = [ "CHANGELOG.md" ];
+          formatter.prettier.options = [
+            "--print-width"
+            "100"
+          ];
+          formatter.shfmt.options = [
+            "--indent"
+            "2"
+          ];
+        };
       };
 
       pre-commit.settings.hooks.treefmt = {
