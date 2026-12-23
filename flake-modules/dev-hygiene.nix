@@ -54,6 +54,9 @@
           shfmt.enable = true;
           taplo.enable = true;
         };
+        # release-please generates CHANGELOG.md with `*` list marks, which
+        # prettier would rewrite to `-`; exclude it from every formatter.
+        settings.global.excludes = [ "CHANGELOG.md" ];
         settings.formatter.prettier.options = [
           "--print-width"
           "100"
