@@ -121,7 +121,7 @@ pkgs.mkShell {
         cp -R --reflink=auto "$_ansible_seed" "$_ansible_own.$$" \
           && find "$_ansible_own.$$" -type l -lname '/*' -delete \
           && mv -T "$_ansible_own.$$" "$_ansible_own" \
-          || rm -rf "$_ansible_own.$$"
+          || { rm -rf "$_ansible_own.$$"; echo "Collections not cloned; ansible-galaxy installs them." >&2; }
       fi
       unset _ansible_project_root _ansible_configured_paths _ansible_seed _ansible_own
     fi

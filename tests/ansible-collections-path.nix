@@ -72,6 +72,11 @@ pkgs.runCommand "ansible-collections-path-hook"
     (
       cd "$TMPDIR/worktree"
       unset ANSIBLE_COLLECTIONS_PATH
+      chmod 000 "$TMPDIR/checkout/.ansible/collections/ansible_collections/marker"
+      source "${hookScript}"
+      test -z "$(ls .ansible/collections)" # a failed copy leaves nothing behind
+      chmod 644 "$TMPDIR/checkout/.ansible/collections/ansible_collections/marker"
+      unset ANSIBLE_COLLECTIONS_PATH
       source "${hookScript}"
       test "$(ls .ansible/collections)" = ansible_collections
       test "$(cat .ansible/collections/ansible_collections/relative)" = seed
