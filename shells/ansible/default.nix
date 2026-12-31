@@ -108,17 +108,22 @@ pkgs.mkShell {
 
       # A new worktree starts with a clone of the collections that another
       # worktree used last. On APFS, Btrfs and XFS a clone shares its blocks, and
-      # each worktree still installs and changes only its own folder.
+      # each worktree still installs and changes only its own folder: an absolute
+      # link would lead out of it, and only a complete copy gets the final name.
       _ansible_seed="$(
         git worktree list --porcelain 2>/dev/null \
-          | sed -n 's|^worktree \(.*\)|\1/.ansible/collections|p' \
+          | sed -n 's|^worktree \(.*\)|\1/.ansible/collections/ansible_collections|p' \
           | xargs -r -d '\n' ls -td 2>/dev/null | head -1
       )" || true # no worktree has collections yet
-      if [ -n "$_ansible_seed" ] && [ ! -e "$_ansible_project_root/.ansible" ]; then
-        mkdir "$_ansible_project_root/.ansible"
-        cp -R --reflink=auto "$_ansible_seed" "$_ansible_project_root/.ansible/"
+      _ansible_own="$_ansible_project_root/.ansible/collections/ansible_collections"
+      if [ -n "$_ansible_seed" ] && [ ! -e "$_ansible_own" ]; then
+        mkdir -p "$_ansible_project_root/.ansible/collections"
+        cp -R --reflink=auto "$_ansible_seed" "$_ansible_own.$$" \
+          && find "$_ansible_own.$$" -type l -lname '/*' -delete \
+          && mv -T "$_ansible_own.$$" "$_ansible_own" \
+          || rm -rf "$_ansible_own.$$"
       fi
-      unset _ansible_project_root _ansible_configured_paths _ansible_seed
+      unset _ansible_project_root _ansible_configured_paths _ansible_seed _ansible_own
     fi
   '';
 }

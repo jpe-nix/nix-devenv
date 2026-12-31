@@ -64,18 +64,23 @@ pkgs.runCommand "ansible-collections-path-hook"
 
     git -C "$TMPDIR/checkout" -c user.name=t -c user.email=t@example.com commit --quiet --allow-empty -m init
     git -C "$TMPDIR/checkout" worktree add --quiet "$TMPDIR/worktree"
-    mkdir -p "$TMPDIR/checkout/.ansible/collections"
-    echo seed > "$TMPDIR/checkout/.ansible/collections/marker"
+    mkdir -p "$TMPDIR/checkout/.ansible/collections/ansible_collections"
+    echo seed > "$TMPDIR/checkout/.ansible/collections/ansible_collections/marker"
+    ln -s "$TMPDIR/outside" "$TMPDIR/checkout/.ansible/collections/ansible_collections/absolute"
+    ln -s marker "$TMPDIR/checkout/.ansible/collections/ansible_collections/relative"
+    mkdir -p "$TMPDIR/worktree/.ansible/collections" # as ansible-lint --version leaves it
     (
       cd "$TMPDIR/worktree"
       unset ANSIBLE_COLLECTIONS_PATH
       source "${hookScript}"
-      test "$(cat .ansible/collections/marker)" = seed
-      echo own > .ansible/collections/marker
+      test "$(ls .ansible/collections)" = ansible_collections
+      test "$(cat .ansible/collections/ansible_collections/relative)" = seed
+      test ! -L .ansible/collections/ansible_collections/absolute
+      echo own > .ansible/collections/ansible_collections/marker
       unset ANSIBLE_COLLECTIONS_PATH
       source "${hookScript}"
-      test "$(cat .ansible/collections/marker)" = own
+      test "$(cat .ansible/collections/ansible_collections/marker)" = own
     )
-    test "$(cat "$TMPDIR/checkout/.ansible/collections/marker")" = seed
+    test "$(cat "$TMPDIR/checkout/.ansible/collections/ansible_collections/marker")" = seed
     mkdir -p "$out"
   ''
