@@ -105,7 +105,20 @@ pkgs.mkShell {
           | jq -r '.[] | select(.name == "COLLECTIONS_PATHS") | .value | join(":")' 2>/dev/null
       )"
       export ANSIBLE_COLLECTIONS_PATH="$_ansible_project_root/.ansible/collections''${_ansible_configured_paths:+:$_ansible_configured_paths}"
-      unset _ansible_project_root _ansible_configured_paths
+
+      # A new worktree starts with a clone of the collections that another
+      # worktree used last. On APFS, Btrfs and XFS a clone shares its blocks, and
+      # each worktree still installs and changes only its own folder.
+      _ansible_seed="$(
+        git worktree list --porcelain 2>/dev/null \
+          | sed -n 's|^worktree \(.*\)|\1/.ansible/collections|p' \
+          | xargs -r -d '\n' ls -td 2>/dev/null | head -1
+      )" || true # no worktree has collections yet
+      if [ -n "$_ansible_seed" ] && [ ! -e "$_ansible_project_root/.ansible" ]; then
+        mkdir "$_ansible_project_root/.ansible"
+        cp -R --reflink=auto "$_ansible_seed" "$_ansible_project_root/.ansible/"
+      fi
+      unset _ansible_project_root _ansible_configured_paths _ansible_seed
     fi
   '';
 }

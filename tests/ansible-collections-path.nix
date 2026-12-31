@@ -61,5 +61,21 @@ pkgs.runCommand "ansible-collections-path-hook"
     test ! -e "$TMPDIR/checkout/.ansible"
     test ! -e "$TMPDIR/configured/.ansible"
     test ! -e "$TMPDIR/outside/.ansible"
+
+    git -C "$TMPDIR/checkout" -c user.name=t -c user.email=t@example.com commit --quiet --allow-empty -m init
+    git -C "$TMPDIR/checkout" worktree add --quiet "$TMPDIR/worktree"
+    mkdir -p "$TMPDIR/checkout/.ansible/collections"
+    echo seed > "$TMPDIR/checkout/.ansible/collections/marker"
+    (
+      cd "$TMPDIR/worktree"
+      unset ANSIBLE_COLLECTIONS_PATH
+      source "${hookScript}"
+      test "$(cat .ansible/collections/marker)" = seed
+      echo own > .ansible/collections/marker
+      unset ANSIBLE_COLLECTIONS_PATH
+      source "${hookScript}"
+      test "$(cat .ansible/collections/marker)" = own
+    )
+    test "$(cat "$TMPDIR/checkout/.ansible/collections/marker")" = seed
     mkdir -p "$out"
   ''
