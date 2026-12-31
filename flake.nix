@@ -34,7 +34,7 @@
       flake = false;
     };
     tofu-github = {
-      url = "github:JacobPEvans/tofu-github?ref=v1";
+      url = "github:JacobPEvans/tf-github?ref=v1";
       flake = false;
     };
   };
